@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Principals</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <h2>Principal List</h2>
+    <a href="/add-principal">Add Principal</a>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="principal : ${principals}">
+            <td th:text="${principal.id}"></td>
+            <td th:text="${principal.name}"></td>
+            <td th:text="${principal.email}"></td>
+            <td th:text="${principal.mobile}"></td>
+            <td th:text="${principal.role}"></td>
+            <td>
+                <a th:href="@{/edit-principal/{id}(id=${principal.id})}">Edit</a> |
+                <a th:href="@{/delete-principal/{id}(id=${principal.id})}" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

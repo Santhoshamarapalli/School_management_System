@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>School Management</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+    <style>
+        .index-page {
+            /* Two-shade gradient with 50% opacity */
+            background: linear-gradient(to bottom, rgba(78, 115, 223, 0.5), rgba(31, 45, 68, 0.5)); 
+            background-size: cover;
+            background-position: center;
+            height: 100vh; /* Full height of the viewport */
+        }
+
+        /* Styling for the search form */
+        .search-form input {
+            padding: 10px;
+            margin-right: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .search-form button {
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+        }
+
+        .search-form button:hover {
+            background-color: #2e59d9; /* Hover effect */
+        }
+
+        /* Styling for the 'Add New Student' button */
+        .add-button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #4e73df;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .add-button:hover {
+            background-color: #2e59d9; /* Hover effect */
+        }
+
+        /* Styling for the table and buttons */
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.8); /* Slight transparency */
+        }
+
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #1f2d44;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .edit-button, .delete-button {
+            color: #4e73df;
+            text-decoration: none;
+            padding: 5px;
+            border-radius: 3px;
+        }
+
+        .edit-button:hover {
+            background-color: #4e73df;
+            color: white;
+        }
+
+        .delete-button:hover {
+            background-color: #e74a3b;
+            color: white;
+        }
+    </style>
+</head>
+<body class="index-page">
+
+    <div class="container">
+        <h2 style="color: white;">Student List</h2>
+        
+        <!-- Navigation Links -->
+        <div style="margin-bottom: 20px;">
+            <a href="/welcome" style="color: white; text-decoration: none; margin-right: 20px;">← Home</a>
+            <a href="/teachers" style="color: white; text-decoration: none; margin-right: 20px;">Teachers</a>
+            <a href="/principals" style="color: white; text-decoration: none; margin-right: 20px;">Principals</a>
+            <a href="/admin/login" style="color: white; text-decoration: none;">Admin Login</a>
+        </div>
+        
+        <!-- Search Form -->
+        <form method="GET" action="/students" class="search-form">
+            <input type="text" name="search" placeholder="Search by name, email, or class"/>
+            <button type="submit">Search</button>
+        </form>
+        
+        <a href="/add" class="add-button">Add New Student</a>
+        
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Class</th>
+                <th>Actions</th>
+            </tr>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}"></td>
+                <td th:text="${student.name}"></td>
+                <td th:text="${student.email}"></td>
+                <td th:text="${student.mobile}"></td>
+                <td th:text="${student.studentClass}"></td>
+                <td>
+                    <a th:href="@{/edit/{id}(id=${student.id})}" class="edit-button">Edit</a> |
+                    <a th:href="@{/delete/{id}(id=${student.id})}" class="delete-button" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

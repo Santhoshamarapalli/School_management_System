@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Principal</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <h2>Edit Principal</h2>
+    <form method="post" th:action="@{/update-principal}" th:object="${principal}">
+        <input type="hidden" th:field="*{id}" />
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" />
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" />
+        <label>Mobile:</label>
+        <input type="text" th:field="*{mobile}" />
+        <label>Role:</label>
+        <input type="text" th:field="*{role}" />
+        <label>Password:</label>
+        <input type="password" th:field="*{password}" />
+        <button type="submit">Update</button>
+    </form>
+</div>
+</body>
+</html>

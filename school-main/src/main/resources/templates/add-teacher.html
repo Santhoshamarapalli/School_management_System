@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Teacher</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+    <style>
+        /* Orange light gradient background */
+        body {
+            background: linear-gradient(to bottom right, rgba(255, 152, 0, 0.8), rgba(255, 167, 38, 0.8));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        /* Form container styling */
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff9800;
+            box-shadow: 0 0 5px rgba(255, 152, 0, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #e68900;
+        }
+
+        /* Back button styling */
+        .back-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: #d32f2f;
+            background-color: #ffebee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #d32f2f;
+            text-align: left;
+        }
+
+        /* Success message styling */
+        .success-message {
+            color: #388e3c;
+            background-color: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #388e3c;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Add Teacher</h2>
+
+        <!-- Error Message Display -->
+        <div th:if="${errorMessage}" class="error-message">
+            <strong>⚠️ Error:</strong> <span th:text="${errorMessage}"></span>
+        </div>
+
+        <!-- Success Message Display -->
+        <div th:if="${successMessage}" class="success-message">
+            <strong>✅ Success:</strong> <span th:text="${successMessage}"></span>
+        </div>
+
+        <form method="post" th:action="@{/add-teacher}" th:object="${teacher}">
+            <label>Name:</label>
+            <input type="text" th:field="*{name}" required />
+
+            <label>Email:</label>
+            <input type="email" th:field="*{email}" required />
+
+            <label>Mobile:</label>
+            <input type="text" th:field="*{mobile}" required />
+
+            <label>Subjects (comma separated):</label>
+            <input type="text" th:field="*{subjects}" required />
+
+            <button type="submit">Add Teacher</button>
+        </form>
+
+        <a href="/principal/dashboard" class="back-button">← Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

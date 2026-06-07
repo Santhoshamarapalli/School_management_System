@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Principal Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="dashboard-header">
+        <h2>Principal Dashboard</h2>
+        <div class="dashboard-actions">
+            <form th:action="@{/principal/dashboard}" method="get" class="search-form" style="display:flex;gap:8px;align-items:center;">
+                <input type="text" name="search" placeholder="Search students or teachers..." th:value="${search}" style="padding:8px 12px;border-radius:8px;border:1px solid #e6eefc;min-width:220px;">
+                <button type="submit" class="btn primary small">Search</button>
+                <a th:href="@{/principal/dashboard}" class="btn ghost small">Clear</a>
+            </form>
+            <div style="display:flex;align-items:center;gap:10px;margin-left:12px;">
+                <span th:text="${principalEmail}">admin@example.com</span>
+                &nbsp;|&nbsp;
+                <a th:href="@{/logout}" class="btn">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <h3>Students</h3>
+    <div class="table-actions">
+        <a th:href="@{/add}" class="btn">Add Student</a>
+    </div>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Class</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td th:text="${student.email}"></td>
+            <td th:text="${student.mobile}"></td>
+            <td th:text="${student.studentClass}"></td>
+            <td>
+                <a th:href="@{'/edit/' + ${student.id}}" class="btn small">Edit</a>
+                <a th:href="@{'/delete/' + ${student.id}}" class="btn small danger" onclick="return confirm('Delete this student?');">Delete</a>
+            </td>
+        </tr>
+    </table>
+
+    <h3>Teachers</h3>
+    <div class="table-actions">
+        <a th:href="@{/add-teacher}" class="btn">Add Teacher</a>
+    </div>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Subjects</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="teacher : ${teachers}">
+            <td th:text="${teacher.id}"></td>
+            <td th:text="${teacher.name}"></td>
+            <td th:text="${teacher.email}"></td>
+            <td th:text="${teacher.mobile}"></td>
+            <td th:text="${teacher.subjects}"></td>
+            <td>
+                <a th:href="@{'/edit-teacher/' + ${teacher.id}}" class="btn small">Edit</a>
+                <a th:href="@{'/delete-teacher/' + ${teacher.id}}" class="btn small danger" onclick="return confirm('Delete this teacher?');">Delete</a>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
